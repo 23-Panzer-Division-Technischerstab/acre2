@@ -15,3 +15,9 @@ class Extended_PostInit_EventHandlers {
         clientInit = QUOTE(call COMPILE_SCRIPT(XEH_postInit));
     };
 };
+
+class Extended_Killed_EventHandlers {
+    class Man {
+        ADDON = QUOTE(_this call FUNC(onPlayerKilled));
+    };
+};

@@ -7,6 +7,11 @@ if (!hasInterface) exitWith {};
     [FUNC(enterVehicle), [_newVehicle, _player]] call CBA_fnc_execNextFrame; // Make sure vehicle info UI is created
 }] call CBA_fnc_addPlayerEventHandler;
 
+// Drop all rack radio state when the local unit changes (respawn, team switch, remote control)
+["unit", {
+    [] call FUNC(resetRackState);
+}] call CBA_fnc_addPlayerEventHandler;
+
 // Handle the case of starting inside a vehicle. addPlayerEventhandler retrospectively would not work
 // when initialising the racks since we have to execute it once radios are being initialised
 if (!isNull objectParent acre_player) then {

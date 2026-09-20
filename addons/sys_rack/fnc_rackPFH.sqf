@@ -21,6 +21,11 @@
 params ["_param", ""];
 _param params ["_player", "_vehicle"];
 
+// The PFH is bound to the unit that started it. If that unit died, drop all rack state so it cannot affect the next unit or vehicle
+if (!alive _player) exitWith {
+    [] call FUNC(resetRackState);
+};
+
 // Check if the player entered a position with a rack already active in intercom
 if (!isNull objectParent _player) then {
     {

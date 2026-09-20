@@ -16,6 +16,8 @@ PREP(enterVehicle);
 PREP(getVehicleRacks);
 PREP(getVehicleFromRack);
 PREP(rackPFH);
+PREP(resetRackState);
+PREP(onPlayerKilled);
 
 PREP(isRadioRemovable);
 PREP(isRackAccessible);
